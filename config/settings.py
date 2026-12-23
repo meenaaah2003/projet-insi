@@ -129,6 +129,7 @@ AUTH_USER_MODEL = 'core.Compte'
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+    "https://insi-front.vercel.app",
 ]
 
 from datetime import timedelta
