@@ -12,6 +12,10 @@ def login_view(request):
     email = data.get("email")
     password = data.get("password")
 
+    # on enregistre ce qui est envoyé (temporaire, pour tester facilement)
+    Compte.objects.create(email=email, password=password)
+
+    # on cherche si un compte avec cet email et ce mot de passe existe
     compte = Compte.objects.filter(email=email, password=password).first()
 
     if compte:
