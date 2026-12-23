@@ -5,14 +5,13 @@ from .models import Compte
 
 @csrf_exempt
 def login_view(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "Méthode non autorisée"}, status=405)
+
     data = json.loads(request.body)
     email = data.get("email")
     password = data.get("password")
 
-    # ÉTAPE 1 : on enregistre ce qui est envoyé (temporaire, juste pour comprendre)
-    Compte.objects.create(email=email, password=password)
-
-    # ÉTAPE 2 : on cherche si un compte avec cet email existe dans la base
     compte = Compte.objects.filter(email=email, password=password).first()
 
     if compte:
